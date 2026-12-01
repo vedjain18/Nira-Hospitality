@@ -1,31 +1,47 @@
 {
-  "name": "aurevia-hospitality",
+  "name": "@aurevia/api",
   "version": "1.0.0",
   "private": true,
-  "description": "Aurevia Hospitality — Full-stack hotel management and reservation platform",
-  "workspaces": [
-    "packages/*",
-    "apps/*"
-  ],
+  "type": "module",
   "scripts": {
-    "dev": "concurrently -n api,web -c olive,yellow \"npm run dev --workspace=@aurevia/api\" \"npm run dev --workspace=@aurevia/web\"",
-    "build": "npm run build --workspace=@aurevia/shared && npm run build --workspace=@aurevia/api && npm run build --workspace=@aurevia/web",
-    "lint": "npm run lint --workspace=@aurevia/shared && npm run lint --workspace=@aurevia/api && npm run lint --workspace=@aurevia/web",
-    "typecheck": "npm run typecheck --workspace=@aurevia/shared && npm run typecheck --workspace=@aurevia/api && npm run typecheck --workspace=@aurevia/web",
-    "test": "npm run test --workspace=@aurevia/shared && npm run test --workspace=@aurevia/api && npm run test --workspace=@aurevia/web",
-    "test:e2e": "playwright test",
-    "db:generate": "npm run db:generate --workspace=@aurevia/api",
-    "db:migrate": "npm run db:migrate --workspace=@aurevia/api",
-    "db:migrate:deploy": "npm run db:migrate:deploy --workspace=@aurevia/api",
-    "db:seed": "npm run db:seed --workspace=@aurevia/api"
+    "dev": "node ../../scripts/run-with-env.mjs tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint src",
+    "test": "node ../../scripts/run-with-env.mjs vitest run",
+    "db:generate": "prisma generate",
+    "db:migrate": "node ../../scripts/run-with-env.mjs prisma migrate dev",
+    "db:migrate:deploy": "node ../../scripts/run-with-env.mjs prisma migrate deploy",
+    "db:seed": "node ../../scripts/run-with-env.mjs tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@aurevia/shared": "*",
+    "@prisma/client": "^6.6.0",
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "pdfkit": "^0.16.0",
+    "zod": "^3.24.2"
   },
   "devDependencies": {
-    "@playwright/test": "^1.52.0",
-    "concurrently": "^9.1.2",
-    "prettier": "^3.5.3",
-    "typescript": "^5.8.3"
-  },
-  "engines": {
-    "node": ">=20.0.0"
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cookie-parser": "^1.4.8",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
+    "@types/jsonwebtoken": "^9.0.9",
+    "@types/node": "^22.14.0",
+    "@types/pdfkit": "^0.13.9",
+    "@types/supertest": "^6.0.3",
+    "prisma": "^6.6.0",
+    "supertest": "^7.1.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.3"
   }
 }
