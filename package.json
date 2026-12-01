@@ -1,0 +1,31 @@
+{
+  "name": "aurevia-hospitality",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aurevia Hospitality — Full-stack hotel management and reservation platform",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c olive,yellow \"npm run dev --workspace=@aurevia/api\" \"npm run dev --workspace=@aurevia/web\"",
+    "build": "npm run build --workspace=@aurevia/shared && npm run build --workspace=@aurevia/api && npm run build --workspace=@aurevia/web",
+    "lint": "npm run lint --workspace=@aurevia/shared && npm run lint --workspace=@aurevia/api && npm run lint --workspace=@aurevia/web",
+    "typecheck": "npm run typecheck --workspace=@aurevia/shared && npm run typecheck --workspace=@aurevia/api && npm run typecheck --workspace=@aurevia/web",
+    "test": "npm run test --workspace=@aurevia/shared && npm run test --workspace=@aurevia/api && npm run test --workspace=@aurevia/web",
+    "test:e2e": "playwright test",
+    "db:generate": "npm run db:generate --workspace=@aurevia/api",
+    "db:migrate": "npm run db:migrate --workspace=@aurevia/api",
+    "db:migrate:deploy": "npm run db:migrate:deploy --workspace=@aurevia/api",
+    "db:seed": "npm run db:seed --workspace=@aurevia/api"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "concurrently": "^9.1.2",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

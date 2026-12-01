@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: aurevia-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: aurevia
+      POSTGRES_PASSWORD: aurevia_local_dev_password
+      POSTGRES_DB: aurevia_dev
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - aurevia_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aurevia -d aurevia_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  aurevia_pgdata:

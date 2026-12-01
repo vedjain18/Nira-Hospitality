@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Environment & Secrets (never commit real credentials)
+.env
+.env.local
+.env.*.local
+apps/api/.env
+apps/web/.env
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Logs & Test Artifacts
+*.log
+npm-debug.log*
+playwright-report/
+test-results/
+.playwright/
+coverage/
+
+# Mobile build artifacts
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
